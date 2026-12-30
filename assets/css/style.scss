@@ -164,12 +164,11 @@
   color: #666;
 }
 
-.comments-wrapper {
-  display: none;
-}
-
-.comments-wrapper.visible {
-  display: block;
+/* The wrapper also contains the fallback for readers without JavaScript. */
+@media (scripting: none) {
+  .comments-placeholder {
+    display: none;
+  }
 }
 
 .noscript-message {
