@@ -2,7 +2,7 @@
 layout: post
 author:
   - Bankole
-title: 'A trip to the Philippines: Nigeria\''s tourism and BPO opportunity'
+title: 'A trip to the Philippines: Nigeria''s tourism and BPO opportunity'
 discussion_id: 2016-01-02-philippines_nigeria_tourism_and_bpo
 comments: true
 ---
@@ -18,7 +18,7 @@ a perpetually gridlocked, densely populated city that has grown organically with
 apparently zero urban planning. Unlike Lagos, however, Manila has regular
 electricity. That's not the only thing the Philippines has over Nigeria.
 
-![Night cityscape of Manila with illuminated buildings and city lights viewed from an aerial perspective](/assets/images/posts/manila-night.jpeg)
+![Night cityscape of Manila with illuminated buildings and city lights viewed from an aerial perspective](/assets/images/posts/manila-night.jpg)
 
 Manila at night from a few thousand feet
 
@@ -28,7 +28,7 @@ Philippines is an archipelago made up of over 7,000 islands so it's not
 surprising that they have great beaches. Of all the beaches, few are more
 popular than Boracay, a 45-minute plane ride from Manila.
 
-![White sandy beach of Boracay Island with crystal clear turquoise water and tropical palm trees lining the shore](/assets/images/posts/boracay-beach.jpeg)
+![White sandy beach of Boracay Island with crystal clear turquoise water and tropical palm trees lining the shore](/assets/images/posts/boracay-beach.jpg)
 
 Sand and palm trees in Boracay, Philippines
 

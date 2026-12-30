@@ -180,7 +180,7 @@ class PerformanceTests {
     
     if (hasImages) {
       // Check if Manila post images are present
-      const hasManilaImages = images.includes('manila-night.jpeg') && images.includes('boracay-beach.jpeg');
+      const hasManilaImages = images.includes('manila-night.jpg') && images.includes('boracay-beach.jpg');
       this.addResult(
         'Optimized Images',
         hasManilaImages,
@@ -201,8 +201,8 @@ class PerformanceTests {
     }
 
     const content = fs.readFileSync(customHeadFile, 'utf8');
-    const hasGooglePreconnect = content.includes('preconnect') && content.includes('google-analytics');
-    const hasDnsPrefetch = content.includes('dns-prefetch');
+    const hasGooglePreconnect = content.includes('rel="preconnect" href="https://www.googletagmanager.com"');
+    const hasDnsPrefetch = content.includes('rel="dns-prefetch" href="https://www.googletagmanager.com"');
     
     const isImplemented = hasGooglePreconnect && hasDnsPrefetch;
 
