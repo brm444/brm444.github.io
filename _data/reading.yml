@@ -1,0 +1,75 @@
+# Each entry points to a post URL. Titles and dates come from the posts.
+selected:
+  - /2021-07-26/nigeria-secured-lending
+  - /2021-04-19/nigerian-entepreneurs-despite-nigeria
+  - /2021-03-14/avoiding-mistakes
+  - /2021-01-22/kc-lagos-qmgs-walsall
+  - /2020-03-15/how-to-make-better-decisions-what-i-learned-from-buffett-and-munger
+
+related:
+  /2025-10-30/format-is-as-important-as-content:
+    - /2025-09-05/claude-code-and-abundance
+    - /2020-03-15/how-to-make-better-decisions-what-i-learned-from-buffett-and-munger
+  /2025-09-05/claude-code-and-abundance:
+    - /2025-10-30/format-is-as-important-as-content
+    - /2021-04-06/humans-startup
+  /2022-05-06/whats-next-africa-telcos:
+    - /2021-10-12/not-enough-funding-for-african-startups
+    - /2021-07-26/nigeria-secured-lending
+  /2021-10-12/not-enough-funding-for-african-startups:
+    - /2021-07-26/nigeria-secured-lending
+    - /2021-04-19/nigerian-entepreneurs-despite-nigeria
+  /2021-07-26/nigeria-secured-lending:
+    - /2022-05-06/whats-next-africa-telcos
+    - /2021-02-21/information-asymmetry
+  /2021-07-26/content-marketing-africa:
+    - /2021-02-28/how-much-charge-nigerians-for-my-product
+    - /2021-04-11/competition-is-good
+  /2021-04-19/nigerian-entepreneurs-despite-nigeria:
+    - /2021-10-12/not-enough-funding-for-african-startups
+    - /2021-04-06/humans-startup
+  /2021-04-11/competition-is-good:
+    - /2021-03-14/avoiding-mistakes
+    - /2020-03-15/how-to-make-better-decisions-what-i-learned-from-buffett-and-munger
+  /2021-04-06/humans-startup:
+    - /2021-04-19/nigerian-entepreneurs-despite-nigeria
+    - /2025-09-05/claude-code-and-abundance
+  /2021-03-14/avoiding-mistakes:
+    - /2020-03-15/how-to-make-better-decisions-what-i-learned-from-buffett-and-munger
+    - /2021-04-11/competition-is-good
+  /2021-02-28/how-much-charge-nigerians-for-my-product:
+    - /2021-02-21/information-asymmetry
+    - /2021-07-26/content-marketing-africa
+  /2021-02-21/information-asymmetry:
+    - /2021-02-28/how-much-charge-nigerians-for-my-product
+    - /2021-07-26/nigeria-secured-lending
+  /2021-01-22/kc-lagos-qmgs-walsall:
+    - /2020-06-07/2-different-schools-but-the-same-song-kc-lagos-and-qmgs-walsall
+    - /2020-12-29/the-best-books-i-read-in-2020
+  /2021-01-09/nigeria-tobacco-taxes:
+    - /2017-01-07/how-to-maximize-africas-demographic-dividend
+    - /2021-04-19/nigerian-entepreneurs-despite-nigeria
+  /2020-12-29/the-best-books-i-read-in-2020:
+    - /2020-03-15/how-to-make-better-decisions-what-i-learned-from-buffett-and-munger
+    - /2021-01-22/kc-lagos-qmgs-walsall
+  /2020-12-29/my-2021-wishlist-for-the-african-tech-ecosystem:
+    - /2020-12-28/africatech-wishlist-2021
+    - /2022-05-06/whats-next-africa-telcos
+  /2020-12-28/africatech-wishlist-2021:
+    - /2020-12-29/my-2021-wishlist-for-the-african-tech-ecosystem
+    - /2021-10-12/not-enough-funding-for-african-startups
+  /2020-06-07/2-different-schools-but-the-same-song-kc-lagos-and-qmgs-walsall:
+    - /2021-01-22/kc-lagos-qmgs-walsall
+    - /2016-01-22/Manila
+  /2020-03-15/how-to-make-better-decisions-what-i-learned-from-buffett-and-munger:
+    - /2021-03-14/avoiding-mistakes
+    - /2021-02-21/information-asymmetry
+  /2017-01-07/how-to-maximize-africas-demographic-dividend:
+    - /2021-04-19/nigerian-entepreneurs-despite-nigeria
+    - /2016-01-02/philippines-nigeria-tourism-and-bpo
+  /2016-01-22/Manila:
+    - /2016-01-02/philippines-nigeria-tourism-and-bpo
+    - /2017-01-07/how-to-maximize-africas-demographic-dividend
+  /2016-01-02/philippines-nigeria-tourism-and-bpo:
+    - /2016-01-22/Manila
+    - /2021-04-19/nigerian-entepreneurs-despite-nigeria

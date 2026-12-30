@@ -46,9 +46,7 @@ layout: default
   {%- assign reading_time = 1 -%}
 {%- endif -%}
 
-<div class="post-back-link">
-  <a href="{{ '/' | relative_url }}">← back</a>
-</div>
+{% include masthead.html %}
 
 <article id="main-content" itemscope itemtype="https://schema.org/Article">
   <!-- Enhanced structured data for SEO -->
@@ -80,10 +78,9 @@ layout: default
   </div>
 
   <header class="post-header">
-    {%- if page.title -%}
-      <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
-    {%- endif -%}
     <p class="post-meta">
+      <a href="{{ '/' | relative_url }}">← Writing</a>
+      <span aria-hidden="true"> / </span>
       {%- if page.date -%}
         <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
           {{ page.date | date: site.theme_config.date_format | default: "%b %-d, %Y" }}
@@ -92,12 +89,27 @@ layout: default
         <span>{{ reading_time }} min read</span>
       {%- endif -%}
     </p>
-    <hr class="post-divider">
+    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
   </header>
 
   <div class="post-content e-content" itemprop="articleBody">
     {{ content }}
   </div>
+
+  {% assign recommendations = site.data.reading.related[page.url] %}
+  {% if recommendations %}
+    <nav class="read-next" aria-label="Related essays">
+      <h2>Read next</h2>
+      <ul>
+        {% for path in recommendations %}
+          {% assign essay = site.posts | where: 'url', path | first %}
+          {% if essay %}
+            <li><a href="{{ essay.url | relative_url }}">{{ essay.title | escape }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
 
   {%- include buttondown.html -%}
 

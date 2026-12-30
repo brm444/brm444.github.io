@@ -3,37 +3,146 @@
 # Loaded after the theme's main.css.
 ---
 
-/* Post layout styles */
-.post-back-link {
-  color: #551a8b;
+/* no-style-please inverts the whole body in dark mode. These colors are
+   defined before the filter so images and embedded media keep their colors. */
+body {
+  --accent: #596018;
+  --muted: #63635e;
+  --rule: #d8d7cf;
+  background: #faf9f5;
+  color: #1a1b18;
+  font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@mixin night {
+  --accent: #1e1782;
+  --muted: #55565c;
+  --rule: #c9c8cb;
+  background: #efeeef;
+  color: #0d0e16;
+}
+
+body[a="dark"] { @include night; }
+@media (prefers-color-scheme: dark) {
+  body[a="auto"] { @include night; }
+}
+
+.w { max-width: 656px; padding: 54px 32px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.masthead, .masthead nav, .writing-index footer {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.masthead {
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 23px;
+}
+
+.masthead nav, .writing-index footer {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.wordmark {
+  font-size: 24px;
+  line-height: 1;
+  font-weight: bold;
+  letter-spacing: -1.35px;
+}
+
+.masthead a, .writing-index a, .read-next a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+.wordmark span, .post-meta a, .post-content a,
+.writing-index .intro a, .writing-index .subscribe {
+  color: var(--accent);
+}
+
+.writing-index .intro a, .writing-index .subscribe,
+.masthead a:hover, .writing-index a:hover, .read-next a:hover {
+  color: var(--accent);
   text-decoration: underline;
-  margin-bottom: 20px;
 }
 
-.post-back-link-bottom {
-  color: #551a8b;
-  text-decoration: underline;
-  margin-top: 40px;
-  margin-bottom: 20px;
+.writing-index .intro { margin: 26px 0 36px; line-height: 1.66; }
+.writing-index h2, .read-next h2 {
+  font-size: 12px;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+  margin: 35px 0 12px;
+  color: var(--muted);
 }
 
-.post-header {
-  margin-bottom: 30px;
+.writing-index ol, .writing-index ul, .read-next ul { padding: 0; list-style: none; }
+.writing-index li, .read-next li {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin: 0;
+  padding: 9px 0;
+  line-height: 1.45;
 }
 
+.selections { counter-reset: pick; }
+.selections li::before {
+  counter-increment: pick;
+  content: counter(pick, decimal-leading-zero);
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.latest time { min-width: 97px; font-size: 13px; color: var(--muted); }
+.writing-index footer, .read-next {
+  border-top: 1px solid var(--rule);
+  margin-top: 36px;
+  padding-top: 21px;
+}
+
+.subscribe { margin-left: auto; }
+.read-next { margin-bottom: 32px; }
+.read-next h2 { margin-top: 0; }
+.post-back-link-bottom { margin-top: 40px; }
+.post-meta { text-align: left; font-size: 14px; color: var(--muted); margin: 36px 0 20px; }
+
+.post-title, .post-content { font-family: Georgia, "Times New Roman", serif; }
 .post-title {
-  /* Title inherits from theme */
+  margin: 0 0 28px;
+  font-size: clamp(38px, 7vw, 58px);
+  line-height: 1.08;
+  font-weight: normal;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
-.post-meta {
-  text-align: left;
-  color: #666;
-  font-size: 0.9em;
-  margin-bottom: 20px;
-}
+.post-content { font-size: 20px; line-height: 1.65; }
+.post-content p { margin: 1.1em 0; }
+.post-content img { height: auto; }
+.post-content pre { overflow-x: auto; }
 
-.post-content {
-  margin-top: 30px;
+@media (max-width: 560px) {
+  .w { padding: 32px 21px; }
+  .wordmark { font-size: 21px; }
+  .masthead nav { gap: 14px; font-size: 13px; }
+  .writing-index { font-size: 15px; }
+  .writing-index li { gap: 11px; }
+  .latest li { flex-direction: column; gap: 4px; }
+  .subscribe { margin-left: 0; }
+  .post-content { font-size: 19px; line-height: 1.6; }
 }
 
 /* About */
