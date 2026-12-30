@@ -11,9 +11,11 @@ description: About Bankole Makanju and how to get in touch.
 
 I'm Bankole Makanju. I grew up in Lagos, Nigeria, and now live in the Seattle area.
 
-I work in product at Meta. I also co-host [Afrobility](https://afrobility.com/), a podcast about how African businesses make money.
+I work in product at Meta. I also co-host [Afrobility](https://afrobility.com/), a podcast about
+how African businesses make money.
 
-I write here about African tech, how we build products and, occasionally, other things that interest me (e.g., [how I found out my secondary school song was plagiarized](/2021-01-22/kc-lagos-qmgs-walsall)).
+I write here about African tech, how we build products and, occasionally, other things that interest me
+(e.g., [how I found out my secondary school song was plagiarized](/2021-01-22/kc-lagos-qmgs-walsall)).
 
 <nav class="about-links" aria-label="Find me elsewhere">
   <a href="https://www.linkedin.com/in/bmakanju/">LinkedIn</a>
