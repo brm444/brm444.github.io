@@ -51,7 +51,7 @@ jobs:
 
   build:
     name: Build Jekyll Site
-    needs: tests
+    # Build independently so content lint failures are visible without hiding build results.
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -70,7 +70,37 @@ jobs:
           JEKYLL_ENV: production
 
       - name: Validate output
-        run: test -d _site && echo "Build successful"
+        run: |
+          ruby <<'RUBY'
+          require 'yaml'
+          data = YAML.safe_load_file('_data/reading.yml')
+          def page(path)
+            candidates = ["_site#{path}", "_site#{path}.html", "_site#{path}/index.html"]
+            file = candidates.find { |candidate| File.file?(candidate) }
+            abort "Missing rendered page: #{path}" unless file
+            File.read(file)
+          end
+          def links(html, pattern)
+            section = html[pattern, 1] or abort "Missing writing section: #{pattern}"
+            section.scan(/<a\b[^>]*href="([^"]+)"/).flatten
+          end
+          home = File.read('_site/index.html')
+          selected = links(home, /<ul class="selections"[^>]*>(.*?)<\/ul>/m)
+          abort 'Selected writing does not match reading.yml' unless selected == data.fetch('selected')
+          latest = links(home, /<ul class="latest"[^>]*>(.*?)<\/ul>/m)
+          abort 'Latest writing is empty or has duplicate links' if latest.empty? || latest.uniq != latest
+          (selected + latest).each { |path| page(path) }
+          data.fetch('related').each do |path, expected|
+            actual = links(page(path), /<nav class="read-next"[^>]*>(.*?)<\/nav>/m)
+            abort "Related essays mismatch on #{path}" unless actual == expected
+            expected.each { |target| page(target) }
+          end
+          %w[Regular SemiBold].each do |weight|
+            font = "_site/assets/fonts/ibm-plex-mono/IBMPlexMono-#{weight}.woff2"
+            abort "Missing or invalid font: #{font}" unless File.file?(font) && File.binread(font, 4) == 'wOF2'
+          end
+          puts "Validated selected/latest writing, #{data.fetch('related').size} related essay sections and both fonts"
+          RUBY
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4

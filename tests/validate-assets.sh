@@ -43,8 +43,8 @@ run_test "Images directory structure" test_images_directory
 
 # Test 2: Check if optimized images exist
 test_optimized_images() {
-    [ -f "$PROJECT_ROOT/assets/images/posts/manila-night.jpeg" ] && \
-    [ -f "$PROJECT_ROOT/assets/images/posts/boracay-beach.jpeg" ]
+    [ -f "$PROJECT_ROOT/assets/images/posts/manila-night.jpg" ] && \
+    [ -f "$PROJECT_ROOT/assets/images/posts/boracay-beach.jpg" ]
 }
 run_test "Optimized Manila post images" test_optimized_images
 
