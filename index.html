@@ -9,21 +9,21 @@ title: bankole.org
     <a href="https://afrobility.com/">Afrobility</a>. I write about African tech, business and building products.</p>
 
   <h2>Selected writing</h2>
-  <ol class="selections">
+  <ul class="selections" role="list">
     {% for path in site.data.reading.selected %}
       {% assign pick = site.posts | where: 'url', path | first %}
       {% if pick %}
         <li><a href="{{ pick.url | relative_url }}">{{ pick.title | escape }}</a></li>
       {% endif %}
     {% endfor %}
-  </ol>
+  </ul>
 
   <h2>Latest posts</h2>
-  <ul class="latest">
+  <ul class="latest" role="list">
     {% for post in site.posts limit:4 %}
       <li>
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.theme_config.date_format }}</time>
         <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.theme_config.date_format }}</time>
       </li>
     {% endfor %}
   </ul>

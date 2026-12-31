@@ -3,6 +3,22 @@
 # Loaded after the theme's main.css.
 ---
 
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono/IBMPlexMono-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono/IBMPlexMono-SemiBold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
 /* no-style-please inverts the whole body in dark mode. These colors are
    defined before the filter so images and embedded media keep their colors. */
 body {
@@ -11,7 +27,7 @@ body {
   --rule: #d8d7cf;
   background: #faf9f5;
   color: #1a1b18;
-  font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 @mixin night {
@@ -27,7 +43,12 @@ body[a="dark"] { @include night; }
   body[a="auto"] { @include night; }
 }
 
-.w { max-width: 656px; padding: 54px 32px; }
+.w { max-width: 640px; padding: 54px 32px; }
+body { font-size: 16px; }
+h1, h2, h3, h4, h5, h6, strong, b { font-weight: 600; }
+input, textarea, button { font-family: inherit; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:visited { color: var(--accent); }
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -58,18 +79,18 @@ body[a="dark"] { @include night; }
 .wordmark {
   font-size: 24px;
   line-height: 1;
-  font-weight: bold;
+  font-weight: 600;
   letter-spacing: -1.35px;
 }
 
-.masthead a, .writing-index a, .read-next a {
+.masthead a, .masthead a:visited, .writing-index a, .writing-index a:visited, .read-next a, .read-next a:visited {
   color: inherit;
   text-decoration: none;
   text-underline-offset: 0.2em;
 }
 
 .wordmark span, .post-meta a, .post-content a,
-.writing-index .intro a, .writing-index .subscribe {
+.writing-index .intro a, .writing-index .subscribe, .writing-index .subscribe:visited {
   color: var(--accent);
 }
 
@@ -79,38 +100,32 @@ body[a="dark"] { @include night; }
   text-decoration: underline;
 }
 
-.writing-index .intro { margin: 26px 0 36px; line-height: 1.66; }
+.writing-index .intro { margin: 24px 0 30px; line-height: 1.66; }
 .writing-index h2, .read-next h2 {
   font-size: 12px;
   letter-spacing: 0.105em;
   text-transform: uppercase;
-  margin: 35px 0 12px;
+  margin: 30px 0 6px;
   color: var(--muted);
 }
 
-.writing-index ol, .writing-index ul, .read-next ul { padding: 0; list-style: none; }
+.writing-index ul, .read-next ul { padding: 0; margin: 0; list-style: none; }
 .writing-index li, .read-next li {
   display: flex;
   align-items: baseline;
-  gap: 18px;
+  gap: 14px;
   margin: 0;
-  padding: 9px 0;
+  padding: 5px 0;
   line-height: 1.45;
 }
 
-.selections { counter-reset: pick; }
-.selections li::before {
-  counter-increment: pick;
-  content: counter(pick, decimal-leading-zero);
-  font-size: 13px;
-  color: var(--accent);
-}
-
-.latest time { min-width: 97px; font-size: 13px; color: var(--muted); }
+.latest li { justify-content: space-between; }
+.latest a { min-width: 0; }
+.latest time { flex-shrink: 0; font-size: 13px; color: var(--muted); text-align: right; white-space: nowrap; }
 .writing-index footer, .read-next {
   border-top: 1px solid var(--rule);
-  margin-top: 36px;
-  padding-top: 21px;
+  margin-top: 28px;
+  padding-top: 20px;
 }
 
 .subscribe { margin-left: auto; }
@@ -119,18 +134,18 @@ body[a="dark"] { @include night; }
 .post-back-link-bottom { margin-top: 40px; }
 .post-meta { text-align: left; font-size: 14px; color: var(--muted); margin: 36px 0 20px; }
 
-.post-title, .post-content { font-family: Georgia, "Times New Roman", serif; }
+.post-title, .post-content { font-family: inherit; }
 .post-title {
   margin: 0 0 28px;
-  font-size: clamp(38px, 7vw, 58px);
-  line-height: 1.08;
-  font-weight: normal;
-  letter-spacing: -0.045em;
+  font-size: clamp(28px, 5vw, 32px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
-.post-content { font-size: 20px; line-height: 1.65; }
-.post-content p { margin: 1.1em 0; }
+.post-content { font-size: 17px; line-height: 1.65; overflow-wrap: anywhere; }
+.post-content p { margin: 1em 0; }
 .post-content img { height: auto; }
 .post-content pre { overflow-x: auto; }
 
@@ -138,11 +153,12 @@ body[a="dark"] { @include night; }
   .w { padding: 32px 21px; }
   .wordmark { font-size: 21px; }
   .masthead nav { gap: 14px; font-size: 13px; }
-  .writing-index { font-size: 15px; }
-  .writing-index li { gap: 11px; }
-  .latest li { flex-direction: column; gap: 4px; }
+  .writing-index { font-size: 16px; }
+  .writing-index li { gap: 3px; padding: 7px 0; }
+  .latest li { flex-direction: column; }
+  .latest time { text-align: left; }
   .subscribe { margin-left: 0; }
-  .post-content { font-size: 19px; line-height: 1.6; }
+  .post-content { font-size: 17px; line-height: 1.65; }
 }
 
 /* About */
